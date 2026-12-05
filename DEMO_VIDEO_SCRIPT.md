@@ -1,0 +1,7 @@
+# Kịch bản Video Demo (Thời lượng: ~3 phút)
+
+- **0:00 – 0:30 | Giới thiệu bài toán & cấu trúc repo:** Mở thư mục dự án trên VS Code, giới thiệu ngắn gọn mô hình SEIRV 5 ngăn (`S, E, I, R, V`), dữ liệu `data/sample_epidemic.csv` và các file nộp kèm (`seirv_model.py`, `MODEL_CARD.md`, `DATA_CARD.md`, `BENCHMARK_LOG.md`).
+- **0:30 – 1:15 | Phương pháp giải RK4 & tối ưu toàn cục:** Chỉ nhanh các hàm chính trong `seirv_model.py` (`vaccination_rate`, `seirv_rhs`, `rk4_step`, `fit_parameters_global` với `differential_evolution` và `seed=42`), nêu cách chia 45 ngày train / 15 ngày test.
+- **1:15 – 2:00 | Chạy thực tế & đọc chỉ số đánh giá:** Gõ `python seirv_model.py` trên Terminal, chỉ kết quả khớp train (`RMSE = 226.36`, `R² = 0.9980`), test (`RMSE = 2987.32`, `R² = 0.9704`), độ nhạy OAT (`beta` lớn nhất `83.85%`) và chuỗi dự báo 30 ngày (đỉnh `117,733` ca ngày 73, ngày 89 còn `69,699` ca).
+- **2:00 – 2:35 | Biểu đồ kết quả & nhật ký benchmark:** Mở `results_seirv.png` để đối chiếu đường mô phỏng với dữ liệu thực tế, đồng thời lướt qua `BENCHMARK_LOG.md` cho thấy quá trình xử lý lần chạy lệch kiểm tra và lỗi backend đồ thị.
+- **2:35 – 3:00 | Hạn chế & kết nối báo cáo chính:** Nêu ngắn gọn các giả định/hạn chế chính (quần thể đóng, chưa tính tái nhiễm/độ trễ miễn dịch, sai số tăng khi dự báo xa) và dẫn sang phần phân tích chi tiết trong báo cáo chính.
